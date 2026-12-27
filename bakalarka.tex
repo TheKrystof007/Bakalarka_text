@@ -8,31 +8,29 @@
 
 \ctusetup{
 	preprint = \ctuverlog,
-%	mainlanguage = english,
-%	titlelanguage = czech,
-	mainlanguage = czech,
-	otherlanguages = {slovak,english},
-	title-czech = {Moje bakalářka se strašně, ale hrozně dlouhým předlouhým názvem},
-	title-english = {My Favourite Thesis; Just the Title is Soooooooo Looooong},
-	subtitle-czech = {Cesta do tajů kdovíčeho},
-	subtitle-english = {Journey to the who-knows-what wondeland},
+	mainlanguage = english,
+	otherlanguages = {czech},
+	title-english = {Obstacle Detection and Avoidance Using a 3D dToF LiDAR Sensor on Board an Unmanned Aerial Vehicle},
+	title-czech = {Detekce překážek a vyhýbání se jim pomocí 3D dToF LiDAR senzoru na palubě bezpilotního letounu},
+	% subtitle-english = {},
+	% subtitle-czech = {},
 	doctype = B,
-	faculty = F4,
-	department-czech = {Katedra matematiky},
-	department-english = {Department of Mathematics},
-	author = {Tomáš Hejda},
-	supervisor = {Prof. Krutoš Spravedlivý},
-	supervisor-address = {Ústav X, \\ Uliční 5, \\ Praha 99},
-	supervisor-specialist = {John Doe},
-	fieldofstudy-english = {Mathematical Engineering},
-	subfieldofstudy-english = {Mathematical Modelling},
-	fieldofstudy-czech = {Matematcké inženýrství},
-	subfieldofstudy-czech = {Matematické modelování},
-	keywords-czech = {slovo, klíč},
-	keywords-english = {word, key},
-	day = 10,
-	month = 2,
-	year = 2017,
+	faculty = F3, % F3 = FEE (Faculty of Electrical Engineering)
+	department-english = {Department of Control Engineering},
+	department-czech = {Katedra řídicí techniky},
+	author = {Kryštof Kuča},
+	supervisor = {Ing. Václav Riss},
+	supervisor-address = {TODO: Department, \\ Street, \\ Prague},
+	% supervisor-specialist = {},
+	fieldofstudy-english = {TODO: Study programme},
+	subfieldofstudy-english = {TODO: Specialization},
+	fieldofstudy-czech = {TODO: Studijní program},
+	subfieldofstudy-czech = {TODO: Specializace},
+	keywords-english = {unmanned aerial vehicle, UAV, dToF LiDAR, VL53L9CX, STM32, I3C, ROS 2, MRS UAV System, obstacle avoidance},
+	keywords-czech = {bezpilotní letoun, UAV, dToF LiDAR, VL53L9CX, STM32, I3C, ROS 2, MRS UAV System, vyhýbání překážkám},
+	day = 27,   % TODO: update to submission date
+	month = 12, % TODO: update to submission month
+	year = 2026,
 %	front-specification = true,
 %	front-list-of-figures = false,
 %	front-list-of-tables = false,
@@ -42,9 +40,9 @@
 
 \ctuprocess
 
-\addto\ctucaptionsczech{%
-	\def\supervisorname{Vedoucí}%
-	\def\subfieldofstudyname{Studijní program}%
+\addto\ctucaptionsenglish{%
+	\def\supervisorname{Supervisor}%
+	\def\subfieldofstudyname{Study programme}%
 }
 
 \ctutemplateset{maketitle twocolumn default}{
@@ -55,11 +53,20 @@
 		\ctutemplate{twocolumn.abstract.in.secondlanguage}
 		\ctutemplate{twocolumn.tableofcontents}
 		\ctutemplate{twocolumn.listoffigures}
+		\ctutemplate{twocolumn.listoftables}
 	\end{twocolumnfrontmatterpage}
 }
 
-% Theorem declarations, this is the reasonable default, anybody can do what they wish.
-% If you prefer theorems in italics rather than slanted, use \theoremstyle{plainit}
+% For faster compilation when working on a single chapter, uncomment e.g.:
+% \includeonly{chapters/03_hardware}
+
+% Useful packages for a technical thesis (uncomment as needed)
+% \usepackage{booktabs}
+% \usepackage{listings}
+% \usepackage{siunitx}
+% \usepackage{amsmath, amssymb}
+
+% Theorem environments (kept in the template style)
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{corollary}[theorem]{Corollary}
@@ -75,117 +82,58 @@
 \newtheorem*{remark*}{Remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\setlength{\parskip}{5ex plus 0.2ex minus 0.2ex}
+\setlength{\parskip}{1.2ex plus 0.2ex minus 0.2ex}
 
-% Abstract in Czech
-\begin{abstract-czech}
-Tys honí až nevrlí komise omylem kontor město sbírku a koutě, pán nu lež, slzy, nemají zasvé šťasten. Tetě veselá. Vem lépe ty jí cíp vrhá. Novinám prachy kabát. Býti čaj via pakujte přeli, dyť do chuť kroutí kolínský bába odkrouhnul. Flámech trofej, z co samotou úst líp pud myslel vocaď víc doživotního, andulo a pakáž kadaníkovi. Čímž protiva v žába vězí duní.
-
-Jé ní ticho vzoru. Lepší zburcují učil nepořádku zboží ní mučedník obdivem! Bas nemožné postele bys cítíte ať února. Den kroku bažil dar ty plums mezník smíchu uživí 19 on vyšlo starostlivě. Dá si měl vraždě nos ní přes, kopr tobolka, cítí fuk ječením nehodil tě svalů ta šílený. Uf teď jaké 19 divným.
-\end{abstract-czech}
-
-% Abstract in English
+% Abstract in English (write last)
 \begin{abstract-english}
- Let us suppose we are given a modulus $d$.  In \cite{cite:10}, the main result was the extension of Newton random variables.  We show that ${\Gamma_{\mathfrak{{r}},b}} ( {Z_{\beta,f}} ) \sim \bar{E}$.  The work in \cite{cite:20} did not consider the infinite, hyper-reversible, local case. In this setting, the ability to classify $k$-intrinsic vectors is essential.
- 
-Let us suppose $\mathfrak{{a}} > \mathfrak{{c}}''$.  Recent interest in pairwise abelian monodromies has centered on studying left-countably dependent planes.  We show that $\Delta \ge 0$.  It was Brouwer who first asked whether classes can be described. B. Artin \cite{cite:30} improved upon the results of M. Bernoulli by deriving nonnegative classes.
-
-x\par x\par x\par x\par x\par x\par x\par x\par x\par x\par x\par x\par x
-
-
+TODO: Insert the English abstract (approx. 150--250 words) after completing the Experiments and Conclusion chapters.
 \end{abstract-english}
 
-% Acknowledgements / Podekovani
+% Abstract in Czech (required by CTU even for English theses)
+\begin{abstract-czech}
+TODO: Doplnit český abstrakt (cca 150--250 slov) po dokončení kapitoly Experimenty a Závěr.
+\end{abstract-czech}
+
+% Acknowledgements
 \begin{thanks}
-Děkuji ČVUT, že mi je tak dobrou \emph{alma mater}.
+TODO: Add acknowledgements to the supervisor, consultants, and anyone else who helped with the thesis.
 \end{thanks}
 
-% Declaration / Prohlaseni
+% Declaration
 \begin{declaration}
-Prohlašuji, že jsem předloženou práci vypracoval samostatně, a že jsem uvedl veškerou použitou literaturu.
+I declare that the presented work was developed independently and that I have listed all sources of information used within it in accordance with the methodical instructions for observing the ethical principles in the preparation of university theses.
 
-V Praze, \ctufield{day}.~\monthinlanguage{title}~\ctufield{year}
+Prague, \ctufield{day}~\monthinlanguage{title}~\ctufield{year}
 \end{declaration}
-
-% Only for testing purposes
-\listfiles
-\usepackage[pagewise]{lineno}
-\usepackage{lipsum,blindtext}
-\usepackage{mathrsfs} % provides \mathscr used in the ridiculous examples
 
 \begin{document}
 
-% TOHLE JSEM NAPSAL
-\include{chapters/01_uvod}
-
 \maketitle
 
-\chapter{Introduction}
+% --- Main chapters ---
+\include{chapters/01_uvod}
+\include{chapters/02_teorie}
+\include{chapters/03_hardware}
+\include{chapters/04_stm32_komunikace}
+\include{chapters/05_simulace_rizeni}
+\include{chapters/06_experimenty}
+\include{chapters/07_zaver}
 
-This thesis shows that \ldots
-
-\begin{figure}[!h]
-\rule{3cm}{3cm}
-\caption{Test}
-\end{figure}
-
-\part{My Party}
-
-
-
-
-\part{Your Party}
-
-\blindmathtrue
-
-\blinddocument
-
-\begin{table}
-\begin{ctucolortab}
-\begin{tabular}{cc}
-\bfseries Foo & \bfseries Bar \\\Midrule
-foo1 & bar1 \\
-foo2 & bar2
-\end{tabular}
-\end{ctucolortab}
-\caption{Foobar.}
-\label{tab:foobar}
-\end{table}
-
-\begin{figure}
-\includegraphics[width=0.4\textwidth]{ctu_logo_black}
-\caption{Black logo of the CTU in Pragueueue.}
-\end{figure}
-
-\begin{figure}[!t]
-\includegraphics[width=0.4\textwidth]{ctu_logo_blue}
-\caption{Blue logo of the CTU in Pragueueue.}
-\end{figure}
-
-\chapter{Conclusions}
-
-\section{Test --- this is just a little test of something in the table of contents}
-
-\subsection{Yes, table of contents}
-
-\begin{theorem}\begin{enumerate} \item Bla \item Blo \end{enumerate} \end{theorem}
-
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis interdum facilisis urna, at tincidunt leo consectetur non. Maecenas bibendum mi vitae libero pharetra, ac ullamcorper nulla pellentesque. Sed sit amet massa nunc. Aenean placerat a est sodales sagittis. Quisque purus nibh, auctor ut consectetur at, suscipit non erat. Donec condimentum porttitor risus, vitae fringilla lectus tincidunt nec. Nulla leo quam, commodo eu ornare non, iaculis sed nulla. Duis gravida lacus quis purus sodales, vitae malesuada justo ultricies. Vestibulum nisl nulla, commodo non pellentesque a, fringilla a risus. Ut quis magna nulla. Mauris vitae ultricies ante, in consectetur justo. 
-
-\medskip
-
-\begin{proof}\begin{enumerate} \item[8] Bla \item Blo \end{enumerate} \end{proof}
-
+% --- Appendices ---
 \appendix
 
-\printindex
-
-\appendix
-
-\bibliographystyle{amsalpha}
+% Appendix A: Bibliography
+\bibliographystyle{amsalpha} % or csn690 / IEEEtran, if required by your department
 \bibliography{literatura}
 
-\ctutemplate{specification.as.chapter}
+% Appendix B: Assignment Specification
+% TODO: Uncomment once the official PDF assignment is uploaded and set in \ctusetup
+% \ctutemplate{specification.as.chapter}
+
+% Appendix C: Schematic, BOM, and PCB layers
+\include{chapters/priloha_c_pcb}
+
+% Appendix D: Contents of electronic attachment / GitHub repository
+\include{chapters/priloha_d_repozitar}
 
 \end{document}

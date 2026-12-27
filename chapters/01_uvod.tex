@@ -1,2 +1,35 @@
-\chapter{Úvod}
-Test funkčnosti šablony a vkládání kapitol.
+% chapters/01_uvod.tex
+% Language variant: American English (consistent throughout)
+% TODO: Verify BibTeX keys and \ref{chap:...} labels against your repository.
+
+\chapter{Introduction}\label{chap:uvod}
+
+Autonomous flight of small unmanned aerial vehicles (UAVs) in unknown environments depends on reliable onboard perception. This thesis addresses the hardware integration, embedded preprocessing, and control-level use of the STMicroelectronics VL53L9CX three-dimensional (3D) direct Time-of-Flight (dToF) Light Detection and Ranging (LiDAR) sensor for UAV obstacle detection and collision avoidance[cite: 1].
+
+\section{Motivation}\label{sec:motivation}
+
+Obstacle avoidance is essential for safe low-altitude, inspection, and indoor missions without external positioning. On small multirotors, perception is strictly constrained by size, weight, and power (SWaP), as any additional payload directly reduces flight endurance.
+
+Stereoscopic cameras provide dense depth at low mass and cost, but degrade on textureless surfaces and under glare or poor lighting~\cite{stereo_limitations}. Scanning LiDARs work independently of texture, yet their mass, power, and cost often exceed small-UAV limits~\cite{uav_lidar_survey}. Compact dToF modules offer a lighter alternative, albeit with shorter range, narrower field of view (FoV), lower resolution, and sensitivity to reflectance and ambient light. Although the VL53L9CX targets consumer electronics, its low cost, mass, power draw, and outdoor ambient-light capability motivate evaluating its potential for small UAVs and longer flight times~\cite{vl53l9cx_datasheet}[cite: 1]. % TODO: add verified mass, cost, and power figures
+
+\section{Problem Statement}\label{sec:problem_statement}
+
+The VL53L9CX provides up to $54 \times 42$ zones at up to $100\,\mathrm{Hz}$ ($55^\circ \times 42^\circ$ FoV, $<5\,\mathrm{cm}$ to $8.8\,\mathrm{m}$), using Improved Inter-Integrated Circuit (I3C, up to $12.5\,\mathrm{MHz}$), an external clock (\texttt{AP\_CLK}, up to $27\,\mathrm{MHz}$), and pins \texttt{XSHUT}, \texttt{SYNC\_IN}, and \texttt{INTR}~\cite{vl53l9cx_datasheet}[cite: 1]. Powering it from a $5\,\mathrm{V}$ UAV bus requires a custom surface-mount device (SMD) printed circuit board (PCB) in KiCad~8 with two \texttt{TLV62568P} converters ($3.3\,\mathrm{V}$, $1.2\,\mathrm{V}$), level shifters, and a JST-GH connector[cite: 3]. % TODO: confirm final level-shifter ICs (TXB0102/TXB0104 vs. SN74AXC4T774/TCA39306)
+
+Because volumetric mapping such as OctoMap~\cite{octomap} exceeds STM32 microcontroller unit (MCU) memory and lacks drone odometry (Chapter~\ref{chap:stm32_komunikace}), edge preprocessing is separated from Robot Operating System~2 (ROS~2)~\cite{ros2_paper}[cite: 2, 4]. The STM32 filters frames, projects $[x, y, z]$ via a lookup table (LUT), and sends event-driven packets over Universal Asynchronous Receiver-Transmitter (UART), Serial Peripheral Interface (SPI), or Flexible Data-rate Controller Area Network (FDCAN) to a ROS~2 bridge publishing \texttt{sensor\_msgs/msg/PointCloud2}[cite: 2, 4]. Avoidance runs in ROS~2 Jazzy and the Multi-robot Systems (MRS) UAV System (\texttt{mrs\_one\_drone})~\cite{mrs_uav_system} via \texttt{lidar\_sim\_node} and \texttt{safety\_filter.hpp} adjusting force $\mathbf{f}$ in \texttt{Se3Controller}[cite: 2, 5].
+
+\section{Thesis Objectives}\label{sec:objectives}
+
+The thesis creates a VL53L9CX data module and evaluates its usability for UAV collision avoidance through four objectives:
+\begin{enumerate}
+    \item Design and fabricate the custom SMD PCB in KiCad~8.
+    \item Implement STM32 readout, LUT projection, and event-driven transfer to a ROS~2 \texttt{PointCloud2} bridge.
+    \item Build \texttt{lidar\_sim\_node} in MRS UAV System and integrate \texttt{safety\_filter.hpp} into \texttt{Se3Controller}.
+    \item Verify the hardware, evaluate sensor data, and test avoidance in simulation and, if feasible, flight trials.
+\end{enumerate}
+
+king-to-stop prototype of \texttt{safety\_filter.hpp} are operational; hardware bring-up, STM32 firmware, \texttt{PointCloud2} migration, full bypass, and experiments remain planned work[cite: 2, 4]. % TODO: update status before submission
+
+\section{Thesis Structure}\label{sec:structure}
+
+Chapter~\ref{chap:teorie} covers theory (dToF sensing, buses, ROS~2, MRS UAV System, spatial maps, avoidance). Chapter~\ref{chap:hardware} presents the KiCad~8 PCB design. Chapter~\ref{chap:stm32_komunikace} details the STM32 firmware and ROS~2 bridge. Chapter~\ref{chap:simulace_rizeni} describes the simulation and \texttt{safety\_filter.hpp}. Chapter~\ref{chap:experimenty} evaluates experiments and limits. Chapter~\ref{chap:zaver} concludes the thesis[cite: 2].
