@@ -1,0 +1,18 @@
+# Dočasné soubory lokální kompilace LaTeXu
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+
+# Pouze vygenerované finální PDF hlavní práce (ne loga ani obrázky!)
+/bakalarka.pdf
